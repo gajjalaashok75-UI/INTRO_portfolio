@@ -9,7 +9,8 @@ function slugify(filename) {
   return filename
     .replace(/\.[^.]+$/, '')
     .replace(/[-_]/g, ' ')
-    .replace(/\b\w/g, c => c.toUpperCase());
+    .replace(/\b\w/g, c => c.toUpperCase())
+    .replace(/\bAi\b/g, 'AI');
 }
 
 function parseCertificate(filename, priority = false) {
@@ -43,12 +44,19 @@ function parseCertificate(filename, priority = false) {
   } else if (name.includes('Outsyslayer')) {
     issuer = 'ByondCampuz · GPREC';
     date = '2026';
+  } else if (name.includes('Hexart')) {
+    issuer = 'Hexart.in';
+  }
+
+  let title = name;
+  if (issuer === 'Hexart.in') {
+    title = name.replace(/ Hexart$/, '');
   }
 
   const imagePath = priority ? `/certificates/prior/${filename}` : `/certificates/${filename}`;
 
   return {
-    title: name,
+    title: title,
     issuer,
     date,
     image: imagePath,

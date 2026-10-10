@@ -1,13 +1,13 @@
 [
   {
-    "title": "Ai Advanced Hexart",
+    "title": "AI Advanced",
     "issuer": "Hexart.in",
     "date": "",
     "image": "/certificates/prior/ai-advanced-hexart.jpg",
     "priority": true
   },
   {
-    "title": "Ai Foundation Hexart",
+    "title": "AI Foundation",
     "issuer": "Hexart.in",
     "date": "",
     "image": "/certificates/prior/ai-foundation-hexart.jpg",
@@ -77,7 +77,7 @@
     "priority": false
   },
   {
-    "title": "Kaggle Ai Ethics",
+    "title": "Kaggle AI Ethics",
     "issuer": "Kaggle",
     "date": "",
     "image": "/certificates/kaggle-ai-ethics.jpg",

@@ -1,7 +1,7 @@
 import { motion, useInView } from 'framer-motion';
 import { Suspense, lazy, useEffect, useRef, useState, type ReactNode } from 'react';
 import { createAnimatable } from 'animejs';
-import { ExternalLink, Github, ArrowUpRight, Bot, Sparkles, Terminal, SearchCode, Package, BookOpen, Loader2 } from 'lucide-react';
+import { ExternalLink, Github, ArrowUpRight, Bot, Sparkles, Terminal, SearchCode, Package, BookOpen, Loader2, Video, Database } from 'lucide-react';
 import type { ReadmeTarget } from '../components/ProjectReadmeModal';
 
 // Markdown rendering is ~170 kB of the bundle and is only needed once someone
@@ -20,7 +20,7 @@ const projects = [
       registry: 'https://www.npmjs.com/package/@gakr-gakr/gakrcli',
     },
     icon: Terminal,
-    badge: 'Featured Project',
+    badge: null,
     repo: 'gajjalaashok75-UI/GakrCLI',
   },
   {
@@ -34,8 +34,32 @@ const projects = [
       registry: 'https://pypi.org/project/scout-it/',
     },
     icon: SearchCode,
-    badge: 'Open Source',
+    badge: null,
     repo: 'gajjalaashok75-UI/scout-it',
+  },
+  {
+    title: 'Video Dubbing',
+    description: 'An AI-powered video dubbing application that transcribes, translates, and re-voices video content into target languages, preserving timing and lip-sync quality for multilingual media.',
+    image: '/project-video-dubbing.jpg',
+    tech: ['Python', 'AI', 'Speech', 'Translation', 'FFmpeg'],
+    links: {
+      source: 'https://github.com/gajjalaashok75-UI/video-dubbing',
+    },
+    icon: Video,
+    badge: null,
+    repo: 'gajjalaashok75-UI/video-dubbing',
+  },
+  {
+    title: 'GAKR InsightForge',
+    description: 'An enterprise Business Intelligence platform for dataset upload, schema detection, interactive dashboards, 14+ chart types, report building, and AutoML-powered analysis with a FastAPI backend and React frontend.',
+    image: '/project-bi-platform.jpg',
+    tech: ['Python', 'React', 'TypeScript', 'FastAPI', 'H2O AutoML', 'Docker'],
+    links: {
+      source: 'https://github.com/gajjalaashok75-UI/GAKR-InsightForge',
+    },
+    icon: Database,
+    badge: null,
+    repo: 'gajjalaashok75-UI/GAKR-InsightForge',
   },
   {
     title: 'GAKR AI Chatbot',

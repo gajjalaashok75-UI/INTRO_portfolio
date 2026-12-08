@@ -29,7 +29,7 @@ const skillCategories = [
     color: 'from-blue-500/20 to-cyan-500/20',
   },
   {
-    title: 'AI & Data Science',
+    title: 'AI & ML',
     icon: Cpu,
     skills: [
       'Machine Learning',
@@ -38,8 +38,22 @@ const skillCategories = [
       'Hugging Face Transformers',
       'AI Agent Development',
       'MCP Integration',
+      'Natural Language Processing (NLP)',
     ],
     color: 'from-purple-500/20 to-pink-500/20',
+  },
+  {
+    title: 'Data science & Visualization',
+    icon: Database,
+    skills: [
+      'Data Analysis',
+      'Data Visualization',
+      'Statistical Analysis',
+      'Plotly',
+      'Matplotlib',
+      'Seaborn',
+    ],
+    color: 'from-indigo-500/20 to-blue-500/20',
   },
   {
     title: 'Web Development',
@@ -79,6 +93,7 @@ const skillCategories = [
     skills: [
       'Problem-Solving',
       'Debugging',
+      'Troubleshooting',
       'Software Testing',
       'API Testing',
       'Code Optimization',

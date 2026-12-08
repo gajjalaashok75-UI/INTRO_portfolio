@@ -26,6 +26,12 @@ function parseCertificate(filename, priority = false) {
   } else if (name.includes('Internpe')) {
     issuer = 'InternPe';
     date = 'May – Jun 2026';
+  } else if (name.includes('Wipro')) {
+    issuer = 'Wipro TalentNext';
+  } else if (name.includes('Internet Of Things')) {
+    issuer = 'NPTEL';
+  } else if (name.includes('Oracle')) {
+    issuer = 'Oracle';
   } else if (name.includes('Quantum')) {
     issuer = 'Amaravati Quantum Valley · Qubitech · WISER';
     date = '2025 – 2026';

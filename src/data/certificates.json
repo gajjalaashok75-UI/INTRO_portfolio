@@ -14,17 +14,17 @@
     "priority": true
   },
   {
+    "title": "Data Science Wit Python Wipro Talent Next",
+    "issuer": "Wipro TalentNext",
+    "date": "",
+    "image": "/certificates/prior/data-science-wit-python-wipro-talent-next.jpg",
+    "priority": true
+  },
+  {
     "title": "Devit Internship",
     "issuer": "Devit",
     "date": "May – Jun 2026",
     "image": "/certificates/prior/devit-internship.jpg",
-    "priority": true
-  },
-  {
-    "title": "Devit Offer Letter",
-    "issuer": "Devit",
-    "date": "May – Jun 2026",
-    "image": "/certificates/prior/devit-offer-letter.jpg",
     "priority": true
   },
   {
@@ -35,10 +35,10 @@
     "priority": true
   },
   {
-    "title": "Internpe Offer Letter",
-    "issuer": "InternPe",
-    "date": "May – Jun 2026",
-    "image": "/certificates/prior/internpe-offer-letter.png",
+    "title": "Introduction To Internet Of Things",
+    "issuer": "NPTEL",
+    "date": "",
+    "image": "/certificates/prior/introduction-to-internet-of-things.jpg",
     "priority": true
   },
   {
@@ -49,11 +49,25 @@
     "priority": true
   },
   {
+    "title": "Oracle Agentic AI",
+    "issuer": "Oracle",
+    "date": "",
+    "image": "/certificates/prior/oracle-agentic-ai.jpg",
+    "priority": true
+  },
+  {
     "title": "Outsyslayer Hackathon",
     "issuer": "ByondCampuz · GPREC",
     "date": "2026",
     "image": "/certificates/prior/outsyslayer-hackathon.jpg",
     "priority": true
+  },
+  {
+    "title": "Devit Offer Letter",
+    "issuer": "Devit",
+    "date": "May – Jun 2026",
+    "image": "/certificates/devit-offer-letter.jpg",
+    "priority": false
   },
   {
     "title": "Infosys Basics Of Python",
@@ -74,6 +88,13 @@
     "issuer": "Infosys Springboard",
     "date": "",
     "image": "/certificates/infosys-nlp.jpg",
+    "priority": false
+  },
+  {
+    "title": "Internpe Offer Letter",
+    "issuer": "InternPe",
+    "date": "May – Jun 2026",
+    "image": "/certificates/internpe-offer-letter.png",
     "priority": false
   },
   {

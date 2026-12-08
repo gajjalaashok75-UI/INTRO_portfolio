@@ -25,7 +25,7 @@ const socialLinks = [
 
 const contactInfo = [
   { icon: Mail, label: 'Personal Email', value: 'gajjalaashok75@gmail.com', href: 'mailto:gajjalaashok75@gmail.com' },
-  { icon: Mail, label: 'Work Email', value: '239X1A3242@gprec.ac.in', href: 'mailto:239X1A3242@gprec.ac.in' },
+  { icon: Mail, label: 'Work Email', value: 'gajjalaashok75@gmail.com', href: 'mailto:gajjalaashok75@gmail.com' },
   { icon: Phone, label: 'Phone', value: '+91 8897490597', href: 'tel:+918897490597' },
   { icon: MapPin, label: 'Location', value: 'Kurnool, Andhra Pradesh, India', href: null },
 ];

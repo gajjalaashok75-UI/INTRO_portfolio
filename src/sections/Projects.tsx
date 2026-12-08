@@ -91,8 +91,7 @@ links: {
     image: '/project-web.jpg',
     tech: ['HTML', 'CSS', 'JavaScript', 'Python', 'Flask'],
     links: {
-      demo: 'https://ashok75-gakr.hf.space',
-      source: 'https://github.com/gajjalaashok75-UI',
+      source: 'https://github.com/gajjalaashok75-UI/INTRO_portfolio',
     },
     icon: null,
     badge: null,

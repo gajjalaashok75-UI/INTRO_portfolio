@@ -135,6 +135,34 @@ export default function Footer() {
                 </li>
                 <li>
                   <a
+                    href="https://github.com/gajjalaashok75-UI/video-dubbing"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-gray-400 hover:text-white transition-all duration-300 flex items-center gap-2 group"
+                  >
+                    <span className="relative">
+                      Video Dubbing
+                      <span className="absolute -bottom-0.5 left-0 w-0 h-0.5 bg-gradient-to-r from-[#ff4ec6] via-[#a048ff] to-[#4ac6ff] group-hover:w-full transition-all duration-300" />
+                    </span>
+                    <ExternalLink size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" />
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://github.com/gajjalaashok75-UI/GAKR-InsightForge"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-gray-400 hover:text-white transition-all duration-300 flex items-center gap-2 group"
+                  >
+                    <span className="relative">
+                      Enterprise BI Platform
+                      <span className="absolute -bottom-0.5 left-0 w-0 h-0.5 bg-gradient-to-r from-[#ff4ec6] via-[#a048ff] to-[#4ac6ff] group-hover:w-full transition-all duration-300" />
+                    </span>
+                    <ExternalLink size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" />
+                  </a>
+                </li>
+                <li>
+                  <a
                     href="https://github.com/gajjalaashok75-UI"
                     target="_blank"
                     rel="noopener noreferrer"

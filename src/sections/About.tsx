@@ -132,54 +132,49 @@ export default function About() {
 
             <motion.div variants={itemVariants} className="space-y-5 text-muted-foreground leading-relaxed">
               <p className="text-white/90 text-lg">
-                I'm an AI and full-stack engineer in the making, currently in my final year of B.Tech in Computer Science
-                and Engineering (Data Science) at G. Pulla Reddy Engineering College, Kurnool, with a CGPA of 7.76.
+                I'm an <span className="text-white font-medium">AI engineer</span> building agentic systems and full-stack
+                products, currently in my final year of B.Tech in Computer Science and Engineering (Data Science) at
+                G. Pulla Reddy Engineering College, Kurnool, with a CGPA of 7.76.
               </p>
 
               <p>
-                I build and ship software, not just coursework. <span className="text-white font-medium">GakrCLI</span>, my
-                AI coding agent, works across 20+ LLM providers with MCP tool calling, sub-agents and permission controls,
-                and is published on npm. <span className="text-white font-medium">scout-it</span>, my Python search and
-                content-extraction toolkit with 10+ API integrations, semantic search and about 790 tests, is published on
-                PyPI. I also built a React and FastAPI analytics platform with JWT authentication and Docker deployment, and
-                trained and evaluated machine learning models during an AI/ML internship at InternPe.
+                I build software people can actually install and use, not just coursework. My AI coding agent{' '}
+                <span className="text-white font-medium">GakrCLI</span> runs 20+ LLM providers and 200+ models behind one
+                terminal interface, with MCP tool calling, sub-agents and permission modes, and ships on npm. My Python
+                search and content-extraction toolkit <span className="text-white font-medium">scout-it</span> brings 10+
+                API integrations, semantic search and roughly 790 tests, and ships on PyPI.{' '}
+                <span className="text-white font-medium">GAKR InsightForge</span> is a FastAPI and React analytics platform
+                with JWT authentication and Docker deployment, and I trained and evaluated machine learning models during an
+                AI/ML internship at <span className="text-white font-medium">InternPe</span>.
               </p>
 
               <p>
-                What I care about is making AI systems practical: <span className="text-white font-medium">clear interfaces,
-                reliable behavior when things fail</span>, and code that is easy to extend and maintain. My interests sit in
-                agentic AI and LLM engineering, full-stack development, and AI/ML model work - taking ideas from experiment
-                to something people can actually install and use.
+                My work emphasizes <span className="text-white font-medium">performance, clarity and reliability</span>. I
+                work across agentic AI and LLM engineering (agents, tool calling, MCP integrations, embeddings and
+                retrieval), full-stack development (React and TypeScript, FastAPI and Node.js, REST and gRPC, Docker) and
+                AI/ML engineering (model training and evaluation, data pipelines, dashboards). I like the parts that decide
+                whether a system survives contact with real users: <span className="text-white font-medium">clear
+                interfaces, predictable behavior when calls fail</span>, and code that stays easy to extend and maintain.
               </p>
 
               <p>
-                My academic journey began with a perfect <span className="text-white font-medium">10/10 GPA</span> in 10th
-                grade and <span className="text-white font-medium">948/1000</span> in Intermediate. Since then I've interned
-                at <span className="text-white font-medium">InternPe</span> (AI/ML, May - Jun 2026) and{' '}
+                I'm heading toward <span className="text-white font-medium">research-to-production AI</span>, turning models
+                and prototypes into reliable tools for everyday work in education, teams and organisations. My academic
+                journey began with a perfect <span className="text-white font-medium">10/10 GPA</span> in 10th grade and{' '}
+                <span className="text-white font-medium">948/1000</span> in Intermediate, and I've since interned at{' '}
+                <span className="text-white font-medium">InternPe</span> (AI/ML, May - Jun 2026) and{' '}
                 <span className="text-white font-medium">Devit</span> (May - Jun 2026).
+              </p>
+
+              <p className="text-white/90">
+                I'm open to AI engineer, agentic AI and full-stack roles or internships where I can own a system end to end -
+                from the first prototype to something in production.
               </p>
             </motion.div>
           </div>
 
           {/* Portrait + Stats */}
           <motion.div variants={itemVariants} className="flex flex-col gap-4">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={isInView ? { opacity: 1, scale: 1 } : {}}
-              transition={{ duration: 0.7, ease: easeOutExpo }}
-              className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden border border-dark-border bg-dark-card group"
-            >
-              <img
-                src="/about-portrait.jpg"
-                alt="Gajjala Ashok Kumar Reddy"
-                width={720}
-                height={900}
-                loading="lazy"
-                className="absolute inset-0 w-full h-full object-cover object-[center_18%] transition-transform duration-500 group-hover:scale-[1.02]"
-              />
-              <div className="absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/10 pointer-events-none" />
-            </motion.div>
-
             <div className="grid grid-cols-2 gap-4">
               {stats.map((stat, index) => (
                 <motion.div
@@ -205,6 +200,23 @@ export default function About() {
                 </motion.div>
               ))}
             </div>
+
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={isInView ? { opacity: 1, scale: 1 } : {}}
+              transition={{ duration: 0.7, ease: easeOutExpo }}
+              className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden border border-dark-border bg-dark-card group"
+            >
+              <img
+                src="/about-portrait.jpg"
+                alt="Gajjala Ashok Kumar Reddy"
+                width={720}
+                height={900}
+                loading="lazy"
+                className="absolute inset-0 w-full h-full object-cover object-[center_18%] transition-transform duration-500 group-hover:scale-[1.02]"
+              />
+              <div className="absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/10 pointer-events-none" />
+            </motion.div>
           </motion.div>
         </motion.div>
       </div>

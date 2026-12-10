@@ -161,34 +161,50 @@ export default function About() {
             </motion.div>
           </div>
 
-          {/* Stats Grid */}
-          <motion.div
-            variants={itemVariants}
-            className="grid grid-cols-2 gap-4"
-          >
-            {stats.map((stat, index) => (
-              <motion.div
-                key={stat.label}
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={isInView ? { opacity: 1, scale: 1 } : {}}
-                transition={{ delay: 0.3 + index * 0.1, duration: 0.5 }}
-                className="group p-6 rounded-2xl bg-dark-card border border-dark-border hover:border-primary transition-all duration-300"
-              >
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="p-3 rounded-xl bg-primary/10 text-primary">
-                    <stat.icon size={24} />
+          {/* Portrait + Stats */}
+          <motion.div variants={itemVariants} className="flex flex-col gap-4">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={isInView ? { opacity: 1, scale: 1 } : {}}
+              transition={{ duration: 0.7, ease: easeOutExpo }}
+              className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden border border-dark-border bg-dark-card group"
+            >
+              <img
+                src="/about-portrait.jpg"
+                alt="Gajjala Ashok Kumar Reddy"
+                width={720}
+                height={900}
+                loading="lazy"
+                className="absolute inset-0 w-full h-full object-cover object-[center_18%] transition-transform duration-500 group-hover:scale-[1.02]"
+              />
+              <div className="absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/10 pointer-events-none" />
+            </motion.div>
+
+            <div className="grid grid-cols-2 gap-4">
+              {stats.map((stat, index) => (
+                <motion.div
+                  key={stat.label}
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={isInView ? { opacity: 1, scale: 1 } : {}}
+                  transition={{ delay: 0.3 + index * 0.1, duration: 0.5 }}
+                  className="group p-6 rounded-2xl bg-dark-card border border-dark-border hover:border-primary transition-all duration-300"
+                >
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="p-3 rounded-xl bg-primary/10 text-primary">
+                      <stat.icon size={24} />
+                    </div>
                   </div>
-                </div>
-                <div className="text-3xl md:text-4xl font-bold text-white mb-1">
-                  {stat.value % 1 === 0 ? (
-                    <Counter end={stat.value} suffix={stat.suffix} />
-                  ) : (
-                    <>{stat.value}{stat.suffix}</>
-                  )}
-                </div>
-                <div className="text-sm text-muted-foreground">{stat.label}</div>
-              </motion.div>
-            ))}
+                  <div className="text-3xl md:text-4xl font-bold text-white mb-1">
+                    {stat.value % 1 === 0 ? (
+                      <Counter end={stat.value} suffix={stat.suffix} />
+                    ) : (
+                      <>{stat.value}{stat.suffix}</>
+                    )}
+                  </div>
+                  <div className="text-sm text-muted-foreground">{stat.label}</div>
+                </motion.div>
+              ))}
+            </div>
           </motion.div>
         </motion.div>
       </div>

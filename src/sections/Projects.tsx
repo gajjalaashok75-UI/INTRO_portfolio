@@ -50,18 +50,6 @@ const projects = [
     repo: 'gajjalaashok75-UI/GAKR-InsightForge',
   },
   {
-    title: 'GAKR AI Chatbot',
-    description: 'A full-stack AI chatbot with a FastAPI backend and a responsive frontend. Streams responses in real time, renders Markdown with syntax-highlighted code, and runs CPU-only inference with llama.cpp and GGUF models.',
-    image: '/project-ai.jpg',
-    tech: ['FastAPI', 'Python', 'LLM', 'Streaming', 'GGUF', 'llama.cpp'],
-    links: {
-      demo: 'https://gakrbot.netlify.app/',
-      source: 'https://github.com/gajjalaashok75-UI',
-    },
-    icon: Bot,
-    badge: null,
-  },
-  {
     title: 'Video Dubbing',
     description: 'An AI video dubbing app that transcribes, translates and re-voices video into target languages while keeping the original timing.',
     image: '/project-video-dubbing.jpg',
@@ -72,6 +60,18 @@ const projects = [
     icon: Video,
     badge: null,
     repo: 'gajjalaashok75-UI/video-dubbing',
+  },
+  {
+    title: 'GAKR AI Chatbot',
+    description: 'A full-stack AI chatbot with a FastAPI backend and a responsive frontend. Streams responses in real time, renders Markdown with syntax-highlighted code, and runs CPU-only inference with llama.cpp and GGUF models.',
+    image: '/project-ai.jpg',
+    tech: ['FastAPI', 'Python', 'LLM', 'Streaming', 'GGUF', 'llama.cpp'],
+    links: {
+      demo: 'https://gakrbot.netlify.app/',
+      source: 'https://github.com/gajjalaashok75-UI',
+    },
+    icon: Bot,
+    badge: null,
   },
   {
     title: 'AI/ML Model Deployments',

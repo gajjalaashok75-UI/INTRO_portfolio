@@ -1,6 +1,6 @@
 import { motion, useInView } from 'framer-motion';
 import { useRef, useEffect, useState } from 'react';
-import { Award, BookOpen, Code2, Trophy, Cpu, Server, Globe } from 'lucide-react';
+import { Award, BookOpen, Code2, Cpu, Server, Globe, Package } from 'lucide-react';
 
 interface CounterProps {
   end: number;
@@ -41,16 +41,16 @@ function Counter({ end, suffix = '', duration = 2000 }: CounterProps) {
 }
 
 const stats = [
-  { icon: Code2, value: 15, suffix: '+', label: 'Projects Built' },
-  { icon: Award, value: 7.8, suffix: '', label: 'CGPA' },
-  { icon: BookOpen, value: 5, suffix: '+', label: 'Technologies' },
-  { icon: Trophy, value: 100, suffix: '%', label: 'Commitment' },
+  { icon: Package, value: 2, suffix: '', label: 'Published Packages' },
+  { icon: Code2, value: 8, suffix: '', label: 'Projects Built' },
+  { icon: Award, value: 18, suffix: '', label: 'Certificates' },
+  { icon: BookOpen, value: 7.76, suffix: '', label: 'CGPA' },
 ];
 
 const expertiseAreas = [
-  { icon: Cpu, title: 'AI Systems', desc: 'Real deployments, not tutorials' },
-  { icon: Server, title: 'Backend Engineering', desc: 'FastAPI, infrastructure, performance' },
-  { icon: Globe, title: 'Frontend Craft', desc: 'Clean, responsive, quality-focused' },
+  { icon: Cpu, title: 'Agentic AI & LLM', desc: 'Agents, tool calling, MCP, retrieval' },
+  { icon: Server, title: 'Full-Stack Engineering', desc: 'React, TypeScript, FastAPI, Docker' },
+  { icon: Globe, title: 'AI/ML & Data', desc: 'Model training, evaluation, dashboards' },
 ];
 
 const easeOutExpo: [number, number, number, number] = [0.16, 1, 0.3, 1];
@@ -132,26 +132,31 @@ export default function About() {
 
             <motion.div variants={itemVariants} className="space-y-5 text-muted-foreground leading-relaxed">
               <p className="text-white/90 text-lg">
-                I'm a Computer Science and Engineering (Data Science) student with hands-on experience building practical AI tools and full-stack applications, from terminal-based coding agents to web search and automation systems.
-                I design robust backends and clean, responsive frontends for intelligent, developer-friendly systems. My work focuses on performance, 
-                reliability, and creating tools that solve real-world problems.
-              </p>
-              
-              <p>
-                My work emphasizes <span className="text-white font-medium">performance, clarity, and reliability</span>. 
-I enjoy tackling challenging technical problems, integrating different models and tools, designing reliable application workflows, and
- building software that is easy to extend and maintain. My primary interests include AI-powered applications, AI agent development, and software engineering.
-              </p>
-              
-              <p>
-                I'm interested in <span className="text-white font-medium">AI-driven products</span>, and working on research-to-production workflows. I enjoy transforming ideas and models into practical systems that deliver real value. My focus is on creating tools that are genuinely useful in education, organizations, 
-                and everyday work — not just experiments, but solutions that scale and make an impact.
+                I'm an AI and full-stack engineer in the making, currently in my final year of B.Tech in Computer Science
+                and Engineering (Data Science) at G. Pulla Reddy Engineering College, Kurnool, with a CGPA of 7.76.
               </p>
 
               <p>
-                Currently pursuing B.Tech in Computer Science (Data Science) at G. Pulla Reddy Engineering College, 
-                Kurnool with a <span className="text-white font-medium">7.8 CGPA</span>. My academic journey started with 
-                a perfect <span className="text-white font-medium">10/10 GPA</span> in 10th grade and <span className="text-white font-medium">948/1000</span> in Intermediate.
+                I build and ship software, not just coursework. <span className="text-white font-medium">GakrCLI</span>, my
+                AI coding agent, works across 20+ LLM providers with MCP tool calling, sub-agents and permission controls,
+                and is published on npm. <span className="text-white font-medium">scout-it</span>, my Python search and
+                content-extraction toolkit with 10+ API integrations, semantic search and about 790 tests, is published on
+                PyPI. I also built a React and FastAPI analytics platform with JWT authentication and Docker deployment, and
+                trained and evaluated machine learning models during an AI/ML internship at InternPe.
+              </p>
+
+              <p>
+                What I care about is making AI systems practical: <span className="text-white font-medium">clear interfaces,
+                reliable behavior when things fail</span>, and code that is easy to extend and maintain. My interests sit in
+                agentic AI and LLM engineering, full-stack development, and AI/ML model work - taking ideas from experiment
+                to something people can actually install and use.
+              </p>
+
+              <p>
+                My academic journey began with a perfect <span className="text-white font-medium">10/10 GPA</span> in 10th
+                grade and <span className="text-white font-medium">948/1000</span> in Intermediate. Since then I've interned
+                at <span className="text-white font-medium">InternPe</span> (AI/ML, May - Jun 2026) and{' '}
+                <span className="text-white font-medium">Devit</span> (May - Jun 2026).
               </p>
             </motion.div>
           </div>

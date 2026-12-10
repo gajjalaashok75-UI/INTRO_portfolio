@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { animate, createAnimatable, createScope, splitText, stagger } from 'animejs';
-import { ArrowRight, MapPin, Github, Linkedin, Cpu, Server, Zap } from 'lucide-react';
+import { ArrowRight, MapPin, Github, Linkedin, Cpu, Server, Package } from 'lucide-react';
 
 type Scope = ReturnType<typeof createScope>;
 
@@ -32,9 +32,9 @@ const itemVariants = {
 };
 
 const valueProps = [
-  { icon: Cpu, text: 'Real AI Systems' },
-  { icon: Server, text: 'Engineering Depth' },
-  { icon: Zap, text: 'Performance First' },
+  { icon: Package, text: '2 Published Packages' },
+  { icon: Cpu, text: 'Agentic AI & MCP' },
+  { icon: Server, text: 'Full-Stack Engineer' },
 ];
 
 export default function Hero() {
@@ -186,7 +186,7 @@ export default function Hero() {
             variants={itemVariants}
             className="text-xl sm:text-2xl md:text-3xl text-secondary font-medium mb-6"
           >
-            Computer Science Student | AI & Software Development
+            AI Engineer · Agentic AI · Full-Stack Developer
           </motion.p>
 
           {/* Description */}
@@ -194,7 +194,7 @@ export default function Hero() {
             variants={itemVariants}
             className="max-w-2xl mx-auto text-base sm:text-lg text-muted-foreground leading-relaxed mb-10"
           >
-            I build practical, production-ready AI tools and full-stack systems. My recent work includes GakrCLI, a terminal-first coding agent that unifies 200+ model providers behind one command-line workflow, and scout-it, an AI-powered toolkit for web search and content extraction. I design robust backends, clean developer experiences, and intelligent assistant-style systems, backed by hands-on internships and certifications in AI/ML, data science, and full-stack development. My focus stays on performance, reliability, and shipping tools that solve real problems.
+            I build AI agents, developer tools and full-stack applications, and ship them as real packages people can install and use. GakrCLI is an AI coding agent on npm with 20+ LLM providers, 200+ models, MCP tool calling and sub-agents. scout-it is a Python search and content-extraction toolkit on PyPI with 10+ API integrations, semantic search and about 790 tests. I also build full-stack analytics platforms and train and evaluate ML models - with a focus on clear interfaces and reliable behavior when things fail.
           </motion.p>
 
           {/* CTA Buttons */}

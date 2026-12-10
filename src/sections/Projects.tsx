@@ -11,59 +11,47 @@ const ProjectReadmeModal = lazy(() => import('../components/ProjectReadmeModal')
 const projects = [
   {
     title: 'GakrCLI',
-    description: 'A terminal-first AI coding agent that unifies over 200 model providers — OpenAI, Anthropic, Gemini, DeepSeek, local Ollama models, and more — behind one command-line workflow. Handles file edits, shell commands, multi-turn sessions, MCP tool integration, and agent routing, with a companion VS Code extension and an optional headless gRPC server for embedding it into other tools.',
+    description: 'A terminal-first AI coding agent that puts 20+ providers and 200+ models (OpenAI-compatible APIs, Gemini, DeepSeek, local Ollama) behind one CLI. It edits files and runs shell commands with permission modes, calls MCP tool servers, delegates to sub-agents with per-agent model routing, keeps persistent project memory and runs background sessions. A headless gRPC server, a VS Code extension and a Chrome extension expose the same engine to other apps.',
     image: '/project-gakrcli.jpg',
-    tech: ['TypeScript', 'Node.js', 'Bun', 'CLI', 'MCP', 'gRPC'],
+    tech: ['TypeScript', 'Node.js', 'Bun', 'MCP', 'gRPC'],
     links: {
       demo: 'https://gakrcli.netlify.app/',
       source: 'https://github.com/gajjalaashok75-UI/GakrCLI',
       registry: 'https://www.npmjs.com/package/@gakr-gakr/gakrcli',
     },
     icon: Terminal,
-    badge: null,
+    badge: 'Published on npm',
     repo: 'gajjalaashok75-UI/GakrCLI',
   },
   {
     title: 'scout-it',
-    description: 'A Python toolkit for AI-powered web search and content extraction. Searches via DuckDuckGo with automatic fallback, pulls full article content through a five-layer extraction strategy, then cleans, scores, and structures the output — plus dedicated search modes for images, news, video, and GitHub/social data, all from a single CLI.',
+    description: 'A Python toolkit and CLI for web search and content extraction across web, news, image, video, GitHub and social sources. It fetches pages through a 5-tier fallback chain (including Playwright for JavaScript-heavy pages), extracts text with a 5-strategy pipeline with confidence scoring, integrates 10+ search and data APIs, and offers semantic search with embeddings over a LanceDB vector store. 28 subcommands and about 790 pytest tests.',
     image: '/project-scoutit.jpg',
-    tech: ['Python', 'CLI', 'Web Scraping', 'NLP', 'Playwright'],
+    tech: ['Python', 'Playwright', 'REST APIs', 'LanceDB', 'sentence-transformers', 'pytest'],
     links: {
       demo: 'https://datascout.netlify.app/',
       source: 'https://github.com/gajjalaashok75-UI/scout-it',
       registry: 'https://pypi.org/project/scout-it/',
     },
     icon: SearchCode,
-    badge: null,
+    badge: 'Published on PyPI',
     repo: 'gajjalaashok75-UI/scout-it',
   },
   {
-    title: 'Video Dubbing',
-    description: 'An AI-powered video dubbing application that transcribes, translates, and re-voices video content into target languages, preserving timing and lip-sync quality for multilingual media.',
-    image: '/project-video-dubbing.jpg',
-    tech: ['Python', 'AI', 'Speech', 'Translation', 'FFmpeg'],
-    links: {
-      source: 'https://github.com/gajjalaashok75-UI/video-dubbing',
-    },
-    icon: Video,
-    badge: null,
-    repo: 'gajjalaashok75-UI/video-dubbing',
-  },
-  {
     title: 'GAKR InsightForge',
-    description: 'An enterprise Business Intelligence platform for dataset upload, schema detection, interactive dashboards, 14+ chart types, report building, and AutoML-powered analysis with a FastAPI backend and React frontend.',
+    description: 'A business intelligence platform for uploading datasets and building dashboards and reports. Supports CSV, Excel and JSON upload up to 500 MB with schema detection and profiling, 14+ chart types and a report builder. FastAPI backend with JWT authentication and argon2 hashing, React and TypeScript frontend, two-container Docker deployment, and backend modules for H2O AutoML and local LLM insights.',
     image: '/project-bi-platform.jpg',
-    tech: ['Python', 'React', 'TypeScript', 'FastAPI', 'H2O AutoML', 'Docker'],
+    tech: ['Python', 'FastAPI', 'React', 'TypeScript', 'H2O AutoML', 'Docker'],
     links: {
       source: 'https://github.com/gajjalaashok75-UI/GAKR-InsightForge',
     },
     icon: Database,
-    badge: null,
+    badge: 'Flagship',
     repo: 'gajjalaashok75-UI/GAKR-InsightForge',
   },
   {
     title: 'GAKR AI Chatbot',
-    description: 'A production-ready AI chatbot with a FastAPI backend and a responsive frontend. Streams responses in real time, renders Markdown with syntax-highlighted code blocks, and runs optimized CPU-only inference through llama.cpp and GGUF models — built for reliability, not just a demo.',
+    description: 'A full-stack AI chatbot with a FastAPI backend and a responsive frontend. Streams responses in real time, renders Markdown with syntax-highlighted code, and runs CPU-only inference with llama.cpp and GGUF models.',
     image: '/project-ai.jpg',
     tech: ['FastAPI', 'Python', 'LLM', 'Streaming', 'GGUF', 'llama.cpp'],
     links: {
@@ -74,20 +62,31 @@ const projects = [
     badge: null,
   },
   {
+    title: 'Video Dubbing',
+    description: 'An AI video dubbing app that transcribes, translates and re-voices video into target languages while keeping the original timing.',
+    image: '/project-video-dubbing.jpg',
+    tech: ['Python', 'Speech', 'Translation', 'FFmpeg'],
+    links: {
+      source: 'https://github.com/gajjalaashok75-UI/video-dubbing',
+    },
+    icon: Video,
+    badge: null,
+    repo: 'gajjalaashok75-UI/video-dubbing',
+  },
+  {
     title: 'AI/ML Model Deployments',
-    description: 'Machine learning models and AI applications deployed on Hugging Face Spaces. Exploring Qwen and DeepSeek variants alongside custom fine-tuned models with optimized inference pipelines.',
+    description: 'Models and AI apps deployed on Hugging Face Spaces, including Qwen and DeepSeek variants and custom fine-tuned models.',
     image: '/project-data.jpg',
     tech: ['Python', 'Hugging Face', 'Qwen', 'DeepSeek', 'TensorFlow'],
-links: {
+    links: {
       demo: 'https://huggingface.co/Ashok75',
-      source: 'https://github.com/gajjalaashok75-UI',
     },
     icon: null,
     badge: null,
   },
   {
     title: 'Web Development Projects',
-    description: 'Full-stack web applications showcasing frontend and backend skills, with responsive layouts, modern UI/UX principles, and clean, maintainable code architecture.',
+    description: 'Responsive full-stack web apps built with clean, maintainable code.',
     image: '/project-web.jpg',
     tech: ['HTML', 'CSS', 'JavaScript', 'Python', 'Flask'],
     links: {
@@ -98,9 +97,9 @@ links: {
   },
   {
     title: 'Data Science & Analysis',
-    description: 'Data analysis and visualization projects using Python libraries, extracting insights from complex datasets through performance-optimized pipelines.',
+    description: 'Data analysis and visualization projects with Python libraries.',
     image: '/project-academic.jpg',
-    tech: ['Python', 'Pandas', 'Matplotlib', 'NumPy', 'Seaborn'],
+    tech: ['Python', 'Pandas', 'NumPy', 'Matplotlib', 'Seaborn'],
     links: {
       source: 'https://github.com/gajjalaashok75-UI',
     },
@@ -201,7 +200,7 @@ export default function Projects() {
             Featured <span className="text-gradient">Projects</span>
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            Real systems that scale—not just demos. Production-ready AI applications and developer tools, built with performance in mind.
+            Three flagship projects and five more - published packages, AI agents and full-stack systems that people can install and use.
           </p>
         </motion.div>
 

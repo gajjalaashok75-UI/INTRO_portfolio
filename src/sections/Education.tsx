@@ -5,25 +5,25 @@ import { GraduationCap, School, BookOpen, Award } from 'lucide-react';
 
 const educationData = [
   {
-    degree: 'B.Tech in Computer Science (Data Science)',
+    degree: 'B.Tech in Computer Science and Engineering (Data Science)',
     institution: 'G. Pulla Reddy Engineering College, Kurnool',
     duration: '2023 — 2027',
-    details: 'CGPA: 7.8/10 | Focus: AI/ML, Data Science, Full-Stack Development',
+    details: 'CGPA: 7.76/10 | Focus: AI/ML, Data Science, Full-Stack Development',
     icon: GraduationCap,
-    highlight: 'Pursuing',
+    highlight: 'Pursuing - Final Year',
   },
   {
     degree: 'Intermediate (MPC)',
     institution: 'Narayana Junior College, Pulivendula',
     duration: '2021 — 2023',
-    details: 'Mathematics, Physics, Chemistry | Score: 948/1000',
+    details: 'Mathematics, Physics, Chemistry | Score: 948/1000 (94.8%)',
     icon: BookOpen,
     highlight: '94.8%',
   },
   {
-    degree: 'Secondary School (1st to 10th)',
-    institution: 'Raviteja Concept High School',
-    duration: '— 2021',
+    degree: 'Secondary School (SSC)',
+    institution: 'Raviteja Concept High School, Pulivendula',
+    duration: '2020 — 2021',
     details: '10/10 GPA | 586/600 Marks | Perfect Score',
     icon: School,
     highlight: 'Perfect 10 GPA',

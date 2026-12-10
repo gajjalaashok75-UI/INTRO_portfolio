@@ -10,13 +10,17 @@ import {
   MessageCircle,
   Instagram,
   Youtube,
-  ExternalLink
+  ExternalLink,
+  Package,
+  Box
 } from 'lucide-react';
 
 const socialLinks = [
   { name: 'LinkedIn', icon: Linkedin, url: 'https://www.linkedin.com/in/gajjala-ashok-kumar-reddy-747510353', color: 'hover:text-[#0077B5]' },
   { name: 'GitHub', icon: Github, url: 'https://github.com/gajjalaashok75-UI', color: 'hover:text-white' },
   { name: 'Hugging Face', icon: ExternalLink, url: 'https://huggingface.co/Ashok75', color: 'hover:text-[#FFD21E]' },
+  { name: 'npm', icon: Package, url: 'https://www.npmjs.com/~gakr', color: 'hover:text-[#CB3837]' },
+  { name: 'PyPI', icon: Box, url: 'https://pypi.org/project/scout-it/', color: 'hover:text-[#3775A9]' },
   { name: 'Twitter/X', icon: Twitter, url: 'https://x.com/AGajjala56550', color: 'hover:text-white' },
   { name: 'Telegram', icon: MessageCircle, url: 'https://t.me/Heisenberg7582', color: 'hover:text-[#0088cc]' },
   { name: 'Instagram', icon: Instagram, url: 'https://www.instagram.com/gajjala_ashok_7555', color: 'hover:text-[#E4405F]' },
@@ -24,8 +28,7 @@ const socialLinks = [
 ];
 
 const contactInfo = [
-  { icon: Mail, label: 'Personal Email', value: 'gajjalaashok75@gmail.com', href: 'mailto:gajjalaashok75@gmail.com' },
-  { icon: Mail, label: 'Work Email', value: 'gajjalaashok75@gmail.com', href: 'mailto:gajjalaashok75@gmail.com' },
+  { icon: Mail, label: 'Email', value: 'gajjalaashok75@gmail.com', href: 'mailto:gajjalaashok75@gmail.com' },
   { icon: Phone, label: 'Phone', value: '+91 8897490597', href: 'tel:+918897490597' },
   { icon: MapPin, label: 'Location', value: 'Kurnool, Andhra Pradesh, India', href: null },
 ];
@@ -73,7 +76,7 @@ export default function Contact() {
             Let's <span className="text-gradient">Connect</span>
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision
+            Open to AI engineer, agentic AI and full-stack developer roles, internships and collaborative projects.
           </p>
         </motion.div>
 
@@ -90,8 +93,8 @@ export default function Contact() {
             </motion.h3>
 
             <motion.p variants={itemVariants} className="text-muted-foreground mb-8 leading-relaxed">
-              Whether you have a question, want to collaborate, or just want to say hi, 
-              I'll try my best to get back to you!
+              Whether you have a question, want to collaborate on a project, or just want to say hi,
+              I'll try my best to get back to you.
             </motion.p>
 
             {/* Contact Details */}
@@ -166,7 +169,7 @@ export default function Contact() {
               <p className="text-white text-center">
                 <span className="text-primary font-semibold">Open for opportunities!</span>{' '}
                 <span className="text-muted-foreground">
-                  Currently looking for internships and collaborative projects in AI/ML and full-stack development.
+                  Available for AI engineer, agentic AI and full-stack developer roles, internships and collaborative projects.
                 </span>
               </p>
             </motion.div>

@@ -43,7 +43,7 @@ function Counter({ end, suffix = '', duration = 2000 }: CounterProps) {
 const stats = [
   { icon: Package, value: 2, suffix: '', label: 'Published Packages' },
   { icon: Code2, value: 8, suffix: '', label: 'Projects Built' },
-  { icon: Award, value: 18, suffix: '', label: 'Certificates' },
+  { icon: Award, value: 20, suffix: '', label: 'Certificates' },
   { icon: BookOpen, value: 7.76, suffix: '', label: 'CGPA' },
 ];
 

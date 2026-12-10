@@ -174,7 +174,7 @@ export default function Hero() {
           <motion.div variants={itemVariants} className="mb-6">
             <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-dark-border text-sm text-muted-foreground">
               <MapPin size={14} className="text-primary" />
-              Kurnool, Andhra Pradesh, India
+              Pulivendula, YSR Kadapa, Andhra Pradesh, India
             </span>
           </motion.div>
 

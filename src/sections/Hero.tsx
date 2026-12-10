@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { animate, createAnimatable, createScope, splitText, stagger } from 'animejs';
 import { ArrowRight, MapPin, Github, Linkedin, Cpu, Server, Package } from 'lucide-react';
+import HeroParticles from '../components/HeroParticles';
 
 type Scope = ReturnType<typeof createScope>;
 
@@ -124,6 +125,8 @@ export default function Hero() {
           alt=""
           className="w-full h-full object-cover opacity-40"
         />
+        {/* 3D constellation field: floating nodes, no pointer interaction */}
+        <HeroParticles className="absolute inset-0" />
         <div className="absolute inset-0 bg-gradient-to-b from-dark/50 via-dark/70 to-dark" />
       </div>
 

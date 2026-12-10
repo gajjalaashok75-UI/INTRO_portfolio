@@ -12,14 +12,22 @@ const quickLinks = [
 ];
 
 const socialLinks = [
-  { name: 'GitHub', icon: Github, url: 'https://github.com/gajjalaashok75-UI', color: 'hover:text-white hover:shadow-[0_0_20px_rgba(255,255,255,0.5)]' },
-  { name: 'LinkedIn', icon: Linkedin, url: 'https://www.linkedin.com/in/gajjala-ashok-kumar-reddy-747510353', color: 'hover:text-[#0A66C2] hover:shadow-[0_0_20px_#0A66C2]' },
-  { name: 'Twitter/X', icon: Twitter, url: 'https://x.com/AGajjala56550', color: 'hover:text-white hover:shadow-[0_0_20px_rgba(255,255,255,0.5)]' },
-  { name: 'Telegram', icon: MessageCircle, url: 'https://t.me/Heisenberg7582', color: 'hover:text-[#0088cc] hover:shadow-[0_0_20px_#0088cc]' },
-  { name: 'Instagram', icon: Instagram, url: 'https://www.instagram.com/gajjala_ashok_7555', color: 'hover:text-[#E4405F] hover:shadow-[0_0_20px_#E4405F]' },
-  { name: 'YouTube', icon: Youtube, url: 'https://youtube.com/@ashokgajjala-j3q', color: 'hover:text-[#FF0000] hover:shadow-[0_0_20px_#FF0000]' },
-  { name: 'npm', icon: Package, url: 'https://www.npmjs.com/~gakr', color: 'hover:text-[#CB3837] hover:shadow-[0_0_20px_#CB3837]' },
-  { name: 'PyPI', icon: Box, url: 'https://pypi.org/project/scout-it/', color: 'hover:text-[#3775A9] hover:shadow-[0_0_20px_#3775A9]' },
+  { name: 'GitHub', icon: Github, url: 'https://github.com/gajjalaashok75-UI' },
+  { name: 'LinkedIn', icon: Linkedin, url: 'https://www.linkedin.com/in/gajjala-ashok-kumar-reddy-747510353' },
+  { name: 'Twitter/X', icon: Twitter, url: 'https://x.com/AGajjala56550' },
+  { name: 'Telegram', icon: MessageCircle, url: 'https://t.me/Heisenberg7582' },
+  { name: 'Instagram', icon: Instagram, url: 'https://www.instagram.com/gajjala_ashok_7555' },
+  { name: 'YouTube', icon: Youtube, url: 'https://youtube.com/@ashokgajjala-j3q' },
+  { name: 'npm', icon: Package, url: 'https://www.npmjs.com/~gakr' },
+  { name: 'PyPI', icon: Box, url: 'https://pypi.org/project/scout-it/' },
+];
+
+const projectLinks = [
+  { name: 'GakrCLI', url: 'https://github.com/gajjalaashok75-UI/GakrCLI' },
+  { name: 'scout-it', url: 'https://github.com/gajjalaashok75-UI/scout-it' },
+  { name: 'Video Dubbing', url: 'https://github.com/gajjalaashok75-UI/video-dubbing' },
+  { name: 'GAKR InsightForge', url: 'https://github.com/gajjalaashok75-UI/GAKR-InsightForge' },
+  { name: 'GitHub Repositories', url: 'https://github.com/gajjalaashok75-UI' },
 ];
 
 export default function Footer() {
@@ -46,8 +54,8 @@ export default function Footer() {
   return (
     <footer className="relative overflow-hidden">
       {/* Animated Border Background */}
-      <div className="absolute inset-0 rounded-t-2xl p-[3px] bg-gradient-to-r from-[#ff4ec6] via-[#a048ff] to-[#4ac6ff] bg-[length:400%_400%] animate-[liquid-border_6s_ease_infinite]">
-        <div className="absolute inset-[3px] bg-[#12121b] rounded-t-2xl" />
+      <div className="absolute inset-0 rounded-t-2xl p-[3px] bg-gradient-to-r from-primary/60 via-secondary/60 to-primary/60 bg-[length:400%_400%] animate-[liquid-border_8s_ease_infinite]">
+        <div className="absolute inset-[3px] bg-dark rounded-t-2xl" />
       </div>
 
       {/* Content */}
@@ -66,7 +74,7 @@ export default function Footer() {
                 className="inline-block text-3xl font-bold mb-4"
                 whileHover={{ scale: 1.02 }}
               >
-                <span className="bg-gradient-to-r from-[#ff4ec6] via-[#a048ff] to-[#4ac6ff] bg-clip-text text-transparent animate-[gradient-flow_3s_linear_infinite] bg-[length:200%_auto]">
+                <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
                   GAKR
                 </span>
               </motion.a>
@@ -77,7 +85,7 @@ export default function Footer() {
 
             {/* Quick Links */}
             <div>
-              <h3 className="text-lg font-bold mb-4 bg-gradient-to-r from-[#ff4ec6] via-[#a048ff] to-[#4ac6ff] bg-clip-text text-transparent animate-[gradient-flow_3s_linear_infinite] bg-[length:200%_auto]">
+              <h3 className="text-lg font-bold mb-4 text-white">
                 Quick Links
               </h3>
               <ul className="space-y-2">
@@ -93,7 +101,7 @@ export default function Footer() {
                     >
                       <span className="relative">
                         {link.name}
-                        <span className="absolute -bottom-0.5 left-0 w-0 h-0.5 bg-gradient-to-r from-[#ff4ec6] via-[#a048ff] to-[#4ac6ff] group-hover:w-full transition-all duration-300" />
+                        <span className="absolute -bottom-0.5 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300" />
                       </span>
                     </a>
                   </li>
@@ -103,86 +111,32 @@ export default function Footer() {
 
             {/* Projects */}
             <div>
-              <h3 className="text-lg font-bold mb-4 bg-gradient-to-r from-[#ff4ec6] via-[#a048ff] to-[#4ac6ff] bg-clip-text text-transparent animate-[gradient-flow_3s_linear_infinite] bg-[length:200%_auto]">
+              <h3 className="text-lg font-bold mb-4 text-white">
                 Projects
               </h3>
               <ul className="space-y-2">
-                <li>
-                  <a
-                    href="https://github.com/gajjalaashok75-UI/GakrCLI"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-gray-400 hover:text-white transition-all duration-300 flex items-center gap-2 group"
-                  >
-                    <span className="relative">
-                      GakrCLI
-                      <span className="absolute -bottom-0.5 left-0 w-0 h-0.5 bg-gradient-to-r from-[#ff4ec6] via-[#a048ff] to-[#4ac6ff] group-hover:w-full transition-all duration-300" />
-                    </span>
-                    <ExternalLink size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" />
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://github.com/gajjalaashok75-UI/scout-it"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-gray-400 hover:text-white transition-all duration-300 flex items-center gap-2 group"
-                  >
-                    <span className="relative">
-                      scout-it
-                      <span className="absolute -bottom-0.5 left-0 w-0 h-0.5 bg-gradient-to-r from-[#ff4ec6] via-[#a048ff] to-[#4ac6ff] group-hover:w-full transition-all duration-300" />
-                    </span>
-                    <ExternalLink size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" />
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://github.com/gajjalaashok75-UI/video-dubbing"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-gray-400 hover:text-white transition-all duration-300 flex items-center gap-2 group"
-                  >
-                    <span className="relative">
-                      Video Dubbing
-                      <span className="absolute -bottom-0.5 left-0 w-0 h-0.5 bg-gradient-to-r from-[#ff4ec6] via-[#a048ff] to-[#4ac6ff] group-hover:w-full transition-all duration-300" />
-                    </span>
-                    <ExternalLink size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" />
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://github.com/gajjalaashok75-UI/GAKR-InsightForge"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-gray-400 hover:text-white transition-all duration-300 flex items-center gap-2 group"
-                  >
-                    <span className="relative">
-                      GAKR InsightForge
-                      <span className="absolute -bottom-0.5 left-0 w-0 h-0.5 bg-gradient-to-r from-[#ff4ec6] via-[#a048ff] to-[#4ac6ff] group-hover:w-full transition-all duration-300" />
-                    </span>
-                    <ExternalLink size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" />
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://github.com/gajjalaashok75-UI"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-gray-400 hover:text-white transition-all duration-300 flex items-center gap-2 group"
-                  >
-                    <span className="relative">
-                      GitHub Repositories
-                      <span className="absolute -bottom-0.5 left-0 w-0 h-0.5 bg-gradient-to-r from-[#ff4ec6] via-[#a048ff] to-[#4ac6ff] group-hover:w-full transition-all duration-300" />
-                    </span>
-                    <ExternalLink size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" />
-                  </a>
-                </li>
+                {projectLinks.map((project) => (
+                  <li key={project.name}>
+                    <a
+                      href={project.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-gray-400 hover:text-white transition-all duration-300 flex items-center gap-2 group"
+                    >
+                      <span className="relative">
+                        {project.name}
+                        <span className="absolute -bottom-0.5 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300" />
+                      </span>
+                      <ExternalLink size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" />
+                    </a>
+                  </li>
+                ))}
               </ul>
             </div>
 
             {/* Social Links */}
             <div>
-              <h3 className="text-lg font-bold mb-4 bg-gradient-to-r from-[#ff4ec6] via-[#a048ff] to-[#4ac6ff] bg-clip-text text-transparent animate-[gradient-flow_3s_linear_infinite] bg-[length:200%_auto]">
+              <h3 className="text-lg font-bold mb-4 text-white">
                 Connect
               </h3>
               <div className="grid grid-cols-3 gap-3">
@@ -192,7 +146,7 @@ export default function Footer() {
                     href={social.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`flex items-center justify-center w-12 h-12 rounded-xl bg-white/5 text-gray-400 transition-all duration-300 ${social.color}`}
+                    className="flex items-center justify-center w-12 h-12 rounded-xl bg-white/5 text-gray-400 transition-all duration-300 hover:text-primary hover:bg-primary/10 hover:shadow-[0_0_20px_rgba(91,140,255,0.35)]"
                     whileHover={{ y: -4, scale: 1.1 }}
                     whileTap={{ scale: 0.95 }}
                     aria-label={social.name}
@@ -214,13 +168,13 @@ export default function Footer() {
 
               {/* Tagline */}
               <p className="text-gray-500 text-sm flex items-center gap-1">
-                Crafted with <Heart size={14} className="text-[#ff4ec6] fill-[#ff4ec6]" /> for real AI systems
+                Crafted with <Heart size={14} className="text-primary fill-primary" /> for real AI systems
               </p>
 
               {/* Back to Top */}
               <motion.button
                 onClick={scrollToTop}
-                className="p-3 rounded-xl bg-white/5 text-gray-400 hover:text-white hover:bg-white/10 border border-white/10 hover:border-[#a048ff] transition-all duration-300"
+                className="p-3 rounded-xl bg-white/5 text-gray-400 hover:text-white hover:bg-white/10 border border-white/10 hover:border-primary transition-all duration-300"
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.95 }}
                 aria-label="Back to top"
@@ -238,10 +192,6 @@ export default function Footer() {
           0% { background-position: 0% 50%; }
           50% { background-position: 100% 50%; }
           100% { background-position: 0% 50%; }
-        }
-        @keyframes gradient-flow {
-          0% { background-position: 0% 50%; }
-          100% { background-position: 200% 50%; }
         }
       `}</style>
     </footer>

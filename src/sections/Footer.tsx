@@ -12,14 +12,14 @@ const quickLinks = [
 ];
 
 const socialLinks = [
-  { name: 'GitHub', icon: Github, url: 'https://github.com/gajjalaashok75-UI' },
-  { name: 'LinkedIn', icon: Linkedin, url: 'https://www.linkedin.com/in/gajjala-ashok-kumar-reddy-747510353' },
-  { name: 'Twitter/X', icon: Twitter, url: 'https://x.com/AGajjala56550' },
-  { name: 'Telegram', icon: MessageCircle, url: 'https://t.me/Heisenberg7582' },
-  { name: 'Instagram', icon: Instagram, url: 'https://www.instagram.com/gajjala_ashok_7555' },
-  { name: 'YouTube', icon: Youtube, url: 'https://youtube.com/@ashokgajjala-j3q' },
-  { name: 'npm', icon: Package, url: 'https://www.npmjs.com/~gakr' },
-  { name: 'PyPI', icon: Box, url: 'https://pypi.org/project/scout-it/' },
+  { name: 'GitHub', icon: Github, url: 'https://github.com/gajjalaashok75-UI', color: 'hover:text-white' },
+  { name: 'LinkedIn', icon: Linkedin, url: 'https://www.linkedin.com/in/gajjala-ashok-kumar-reddy-747510353', color: 'hover:text-[#0077B5]' },
+  { name: 'Twitter/X', icon: Twitter, url: 'https://x.com/AGajjala56550', color: 'hover:text-white' },
+  { name: 'Telegram', icon: MessageCircle, url: 'https://t.me/Heisenberg7582', color: 'hover:text-[#0088cc]' },
+  { name: 'Instagram', icon: Instagram, url: 'https://www.instagram.com/gajjala_ashok_7555', color: 'hover:text-[#E4405F]' },
+  { name: 'YouTube', icon: Youtube, url: 'https://youtube.com/@ashokgajjala-j3q', color: 'hover:text-[#FF0000]' },
+  { name: 'npm', icon: Package, url: 'https://www.npmjs.com/~gakr', color: 'hover:text-[#CB3837]' },
+  { name: 'PyPI', icon: Box, url: 'https://pypi.org/project/scout-it/', color: 'hover:text-[#3775A9]' },
 ];
 
 const projectLinks = [
@@ -146,7 +146,7 @@ export default function Footer() {
                     href={social.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center w-12 h-12 rounded-xl bg-white/5 text-gray-400 transition-all duration-300 hover:text-primary hover:bg-primary/10 hover:shadow-[0_0_20px_rgba(91,140,255,0.35)]"
+                    className={`flex items-center justify-center w-12 h-12 rounded-xl bg-white/5 text-gray-400 transition-all duration-300 hover:bg-white/10 hover:shadow-[0_0_20px_rgba(255,255,255,0.15)] ${social.color}`}
                     whileHover={{ y: -4, scale: 1.1 }}
                     whileTap={{ scale: 0.95 }}
                     aria-label={social.name}

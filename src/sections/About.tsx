@@ -205,10 +205,10 @@ export default function About() {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={isInView ? { opacity: 1, scale: 1 } : {}}
               transition={{ duration: 0.7, ease: easeOutExpo }}
-              className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden border border-dark-border bg-dark-card group"
+              className="relative w-full aspect-[3/3.5] rounded-2xl overflow-hidden border border-dark-border bg-dark-card group"
             >
               <img
-                src="/about-portrait.jpg"
+                src="/about-portrait.gif"
                 alt="Gajjala Ashok Kumar Reddy"
                 width={720}
                 height={900}

@@ -1,12 +1,11 @@
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
-import { 
-  Mail, 
-  Phone, 
-  MapPin, 
-  Github, 
-  Linkedin, 
-  Twitter, 
+import {
+  Mail,
+  MapPin,
+  Github,
+  Linkedin,
+  Twitter,
   MessageCircle,
   Instagram,
   Youtube,
@@ -29,7 +28,6 @@ const socialLinks = [
 
 const contactInfo = [
   { icon: Mail, label: 'Email', value: 'gajjalaashok75@gmail.com', href: 'mailto:gajjalaashok75@gmail.com' },
-  { icon: Phone, label: 'Phone', value: '+91 8897490597', href: 'tel:+918897490597' },
   { icon: MapPin, label: 'Location', value: 'Pulivendula, YSR Kadapa, Andhra Pradesh, India', href: null },
 ];
 

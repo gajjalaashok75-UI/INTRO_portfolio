@@ -143,9 +143,10 @@ export default function About() {
                 terminal interface, with MCP tool calling, sub-agents and permission modes, and ships on npm. My Python
                 search and content-extraction toolkit <span className="text-white font-medium">scout-it</span> brings 10+
                 API integrations, semantic search and roughly 790 tests, and ships on PyPI.{' '}
-                <span className="text-white font-medium">GAKR InsightForge</span> is a FastAPI and React analytics platform
-                with JWT authentication and Docker deployment, and I trained and evaluated machine learning models during an
-                AI/ML internship at <span className="text-white font-medium">InternPe</span>.
+                <span className="text-white font-medium">VideoTrans</span> dubs a talking-head video into an Indian
+                language offline: four models transcribe, translate, clone the speaker's own voice and re-sync the mouth,
+                at 0 ms A/V drift with no upload or per-minute cost. I also trained and evaluated machine learning models
+                during an AI/ML internship at <span className="text-white font-medium">InternPe</span>.
               </p>
 
               <p>

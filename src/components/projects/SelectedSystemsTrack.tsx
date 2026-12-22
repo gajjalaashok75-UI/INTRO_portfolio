@@ -247,6 +247,16 @@ function ProjectCard({ project, compact = false, onOpen, onKeyOpen }: ProjectCar
             {project.badge}
           </div>
         )}
+
+        {project.flag && (
+          <div
+            className={`absolute bottom-3 left-4 flex items-center gap-1.5 rounded-full border border-white/15 bg-black/60 px-2.5 py-1 text-[10px] font-medium text-white backdrop-blur $
+              ${compact ? 'text-[10px]' : 'text-[11px]'}
+            `}
+          >
+            {project.flag}
+          </div>
+        )}
       </div>
 
       {/* Body */}

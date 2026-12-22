@@ -48,6 +48,8 @@ export interface Project {
   icon?: LucideIcon | null;
   /** Small label on the card image, e.g. "Published on npm". */
   badge?: string | null;
+  /** Highlight chip on the card image, e.g. a country flag. */
+  flag?: string | null;
   links: {
     demo?: string;
     source?: string;
@@ -73,11 +75,11 @@ export const projects: Project[] = [
     subtitle: 'Terminal-first AI coding agent',
     role: 'Creator · Agent runtime',
     summary:
-      '20+ providers and 200+ models behind one CLI. It edits files, runs shell commands, calls MCP tool servers and delegates to sub-agents.',
+      'An AI coding agent in your terminal. 20+ providers and 200+ models behind one command, with file edits, shell commands, MCP tools, sub-agents and background sessions.',
     description:
-      'A terminal-first AI coding agent that puts 20+ providers and 200+ models (OpenAI-compatible APIs, Gemini, DeepSeek, local Ollama) behind one CLI. It edits files and runs shell commands with permission modes, calls MCP tool servers, delegates to sub-agents with per-agent model routing, keeps persistent project memory and runs background sessions. A headless gRPC server, a VS Code extension and a Chrome extension expose the same engine to other apps.',
+      'A terminal-first AI coding agent, published on npm as @gakr-gakr/gakrcli. One engine puts 20+ providers and 200+ models behind a single command: OpenAI-compatible APIs, Gemini, GitHub Models, Codex, Bedrock, Vertex and local Ollama. It reads and edits files, runs shell commands behind permission modes, calls MCP tool servers and hands work to sub-agents with their own model routes. It keeps a searchable project memory, ranks a git-aware repo map so context stays small, drives a real Chromium browser, and runs long jobs as background sessions that survive the terminal closing.',
     image: '/project-gakrcli.jpg',
-    stack: ['TypeScript', 'Node.js', 'Bun', 'MCP', 'gRPC'],
+    stack: ['TypeScript', 'Node.js 22+', 'Bun', 'MCP', 'gRPC', 'Playwright'],
     icon: Terminal,
     badge: 'Published on npm',
     links: {
@@ -88,54 +90,54 @@ export const projects: Project[] = [
     heroMetric: '200+',
     heroMetricLabel: 'Models routed',
     problem:
-      'A coding agent is only as useful as the model it can reach. Most tools tie the agent to one provider, so a user with a local model, a Gemini key and a DeepSeek key needs a different tool for each.',
+      'A coding agent is only as useful as the model it can reach. Most tools tie the agent to one provider, so a user with a local model, a Gemini key and a DeepSeek key needs a different tool for each one. They also keep the whole repository in context, which makes long sessions slow and expensive.',
     solution:
-      'One agent engine with a provider layer in front of it. The engine does the work (edit files, run commands, call MCP tools, run sub-agents) and the provider layer decides which model answers.',
+      'One agent engine with a provider layer in front of it. The engine does the work (edit files, run commands, call MCP tools, delegate to sub-agents) and the provider layer decides which model answers. A repo map and a memory index keep the context small, so a big workspace costs no more than a small one.',
     metrics: [
-      { label: 'Providers', value: '20+', note: 'OpenAI-compatible, Gemini, DeepSeek, Ollama' },
+      { label: 'Providers', value: '20+', note: 'OpenAI-compatible, Gemini, Codex, Ollama' },
       { label: 'Models', value: '200+', note: 'Routed per agent' },
       { label: 'Surfaces', value: '4', note: 'CLI, gRPC server, VS Code, Chrome' },
-      { label: 'Registry', value: 'npm', note: '@gakr-gakr/gakrcli' },
+      { label: 'Registry', value: 'npm', note: '@gakr-gakr/gakrcli, Node 22+' },
     ],
     pipeline: [
       {
         id: 'route',
-        stage: 'Provider routing',
+        stage: 'Model routing',
         tech: 'TypeScript · Bun',
         detail:
-          'Resolves the provider and the model for each request, so one CLI session can mix a cloud model and a local Ollama model.',
+          'The model picker merges every configured provider into one catalog and still lets you type in a model it does not list. Each sub-agent can be routed to its own model, so cheap work runs on a cheap model and the main session keeps a strong one.',
         metric: '20+ providers',
       },
       {
         id: 'tools',
-        stage: 'Tool execution',
-        tech: 'MCP',
+        stage: 'Tool runtime',
+        tech: 'MCP · bash · Playwright',
         detail:
-          'Edits files and runs shell commands behind permission modes, and calls MCP tool servers for outside data.',
+          'Bash, file read, write and edit, grep, glob, web search and fetch, MCP tool servers, and a real Chromium the agent can click and type in. File edits and shell commands go through permission modes: Default, Accept Edits, Plan, Bypass and Full Access.',
         metric: 'Permission modes',
       },
       {
-        id: 'subagents',
-        stage: 'Sub-agent delegation',
-        tech: 'Agent loop',
+        id: 'context',
+        stage: 'Context and memory',
+        tech: 'SQLite index · repo map',
         detail:
-          'Hands a task to a sub-agent with its own model route, so cheap work runs on a cheap model and hard work on a strong one.',
-        metric: 'Per-agent routing',
+          'Durable project memory with a full-text index and a rolling summary per session, plus a git-aware, PageRank-ranked map of tracked files. Context follows .gitignore and stays inside the files that matter.',
+        metric: 'Searchable',
       },
       {
-        id: 'memory',
-        stage: 'Memory and sessions',
-        tech: 'Project store',
+        id: 'sessions',
+        stage: 'Background sessions',
+        tech: 'Daemon · gRPC',
         detail:
-          'Keeps persistent project memory between runs and can keep a session running in the background.',
-        metric: 'Persistent',
+          'A daemon keeps long tasks running after the terminal is free. Logs follow live, a session can be killed by name, and a script can wait on one and read a JSON result.',
+        metric: 'Resumable',
       },
       {
         id: 'surfaces',
         stage: 'Other surfaces',
         tech: 'gRPC · VS Code · Chrome',
         detail:
-          'A headless gRPC server and two editor extensions call the same engine, so behavior stays the same everywhere.',
+          'The same engine serves a headless gRPC stream, a VS Code extension with a native diff viewer, and a Chrome extension. A fix to the agent loop reaches every surface at once.',
         metric: 'One engine',
       },
     ],
@@ -143,12 +145,17 @@ export const projects: Project[] = [
       {
         title: 'One engine, many surfaces',
         decision:
-          'The agent loop lives behind a headless gRPC server. The CLI, the VS Code extension and the Chrome extension are thin clients, so a fix to the loop reaches every surface at once.',
+          'The agent loop lives behind a headless gRPC server. The CLI, the VS Code extension and the Chrome extension are thin clients, so behavior cannot drift between them.',
       },
       {
         title: 'Permissions before power',
         decision:
-          'File edits and shell commands go through permission modes instead of running freely. The agent can be useful without giving it full control of the machine.',
+          'File edits and shell commands go through permission modes instead of running freely. The agent can be useful on a real machine without being trusted with all of it.',
+      },
+      {
+        title: 'Read the repo, do not dump it',
+        decision:
+          'A ranked repo map and a memory index decide what enters the context. Sending whole files wastes tokens and pushes the model to guess which parts are current.',
       },
     ],
   },
@@ -159,11 +166,11 @@ export const projects: Project[] = [
     subtitle: 'Web search and content extraction toolkit',
     role: 'Creator · Python toolkit',
     summary:
-      'Search and extraction across web, news, image, video, GitHub and social sources, with a fallback fetch chain and about 790 tests.',
+      'Search, fetch and extract clean text from the web, news, GitHub and social sources. 32 subcommands, a 5-tier fetch ladder and about 790 tests.',
     description:
-      'A Python toolkit and CLI for web search and content extraction across web, news, image, video, GitHub and social sources. It fetches pages through a 5-tier fallback chain (including Playwright for JavaScript-heavy pages), extracts text with a 5-strategy pipeline with confidence scoring, integrates 10+ search and data APIs, and offers semantic search with embeddings over a LanceDB vector store. 28 subcommands and about 790 pytest tests.',
+      'A Python CLI and library that turns a search query into clean, structured content. Each URL goes down a five-tier fetch ladder: plain requests, TLS impersonation, a real browser, a learned per-domain tier, then AMP, mobile, print or Wayback copies. The page is extracted by the first of five strategies to clear its confidence bar. On top of that sit 32 subcommands, 12 GitHub extractors, 4 social sources, 31 source plugins, six API search providers and a semantic index over the extracted text. About 790 pytest tests cover the pipeline.',
     image: '/project-scoutit.jpg',
-    stack: ['Python', 'Playwright', 'REST APIs', 'LanceDB', 'sentence-transformers', 'pytest'],
+    stack: ['Python', 'Playwright', 'curl_cffi', 'Trafilatura', 'LanceDB', 'pytest'],
     icon: SearchCode,
     badge: 'Published on PyPI',
     links: {
@@ -174,67 +181,85 @@ export const projects: Project[] = [
     heroMetric: '~790',
     heroMetricLabel: 'Pytest tests',
     problem:
-      'A single fetch method fails often: some pages need a browser, some block plain requests, and some return HTML with no readable body. Extraction fails the same way when it trusts one rule.',
+      'A single fetch method fails often: some pages need a browser, some block plain requests, and some return HTML with no readable body. Extraction fails the same way when it trusts one rule. The user sees an empty result and cannot tell which step broke.',
     solution:
-      'A fetch chain that steps down to the next method when one fails, and an extraction pipeline that tries five strategies and scores its own confidence before it returns text.',
+      'A fetch ladder that steps down to the next method when one fails, and an extraction pipeline that tries five strategies and scores its own confidence before it returns text. A discovery stage ranks candidates before extraction, so a search costs seconds instead of a minute.',
     metrics: [
-      { label: 'Fetch tiers', value: '5', note: 'Fallback chain, ends with Playwright' },
-      { label: 'Extraction', value: '5', note: 'Strategies with confidence scoring' },
-      { label: 'Data APIs', value: '10+', note: 'Search and data integrations' },
+      { label: 'Fetch tiers', value: '5', note: 'Ends with AMP, mobile or Wayback' },
+      { label: 'Extraction', value: '5', note: 'Confidence scored, 1.0 to 0.70' },
+      { label: 'Subcommands', value: '32', note: 'Web, news, GitHub, social, AI' },
       { label: 'Tests', value: '~790', note: 'pytest suite' },
     ],
     pipeline: [
       {
+        id: 'search',
+        stage: 'Search fan-out',
+        tech: 'DuckDuckGo · RSS · APIs',
+        detail:
+          'DuckDuckGo web, news, image and video search runs beside optional Brave, Bing, Google and SerpAPI results, 65 RSS feeds across 13 categories, and six API search providers. Results are merged, ranked and de-duplicated in one pass.',
+        metric: 'Parallel',
+      },
+      {
         id: 'fetch',
         stage: 'Fetch ladder',
-        tech: 'Python · Playwright',
+        tech: 'requests · curl_cffi · Playwright',
         detail:
-          'Tries the cheapest fetch first and steps down the chain when a page fails, ending with a real browser for JavaScript-heavy pages.',
+          'Each URL is tried at the cheapest tier first and steps down when it fails. A per-domain bandit remembers which tier worked there before, so the ladder gets faster with use. DNS-over-HTTPS and a proxy pool cover the rest.',
         metric: '5 tiers',
       },
       {
         id: 'extract',
         stage: 'Extraction',
-        tech: 'Readability · custom rules',
+        tech: 'Trafilatura · justext · BoilerPy3',
         detail:
-          'Runs five extraction strategies and keeps the result with the best confidence score instead of trusting a single rule.',
+          'Five strategies run in priority order with a confidence score each: Trafilatura, justext, BoilerPy3, Readability, BeautifulSoup. The first result that clears the bar is kept, and a low-confidence page is retried with the browser.',
         metric: 'Confidence scored',
       },
       {
-        id: 'apis',
-        stage: 'Source integrations',
-        tech: 'REST APIs',
+        id: 'rank',
+        stage: 'Staged ranking',
+        tech: 'Discovery-first pipeline',
         detail:
-          'Covers web, news, image, video, GitHub and social sources through 10+ search and data APIs.',
-        metric: '10+ APIs',
+          'About 40 candidates are collected and ranked, only the top 15 are extracted, and the final order is scored on the real text. A normal search returns in about 10 seconds instead of 30 to 60.',
+        metric: '~10 s',
       },
       {
-        id: 'semantic',
-        stage: 'Semantic search',
-        tech: 'sentence-transformers · LanceDB',
+        id: 'sources',
+        stage: 'Structured sources',
+        tech: '12 GitHub extractors · 4 social',
         detail:
-          'Embeds the extracted text and stores the vectors in LanceDB, so results can be searched by meaning and not only by keyword.',
-        metric: 'Vector store',
+          'GitHub repos, commits, pull requests, issues, discussions, files, folders and code search, plus Telegram, Discord, Reddit and Instagram, all reachable as subcommands or as library calls.',
+        metric: '31 plugins',
       },
       {
-        id: 'cli',
-        stage: 'CLI',
-        tech: '28 subcommands',
+        id: 'output',
+        stage: 'Output',
+        tech: 'JSON · Markdown · LanceDB',
         detail:
-          'Each source and each step is reachable from the command line, which also makes the toolkit scriptable.',
-        metric: '28 subcommands',
+          'Results go to JSON or Markdown under .scout-it/, or to stdout for pipes. Extracted text can be embedded into LanceDB, so later searches work by meaning and not only by keyword.',
+        metric: 'Structured',
       },
     ],
     engineeringDecisions: [
       {
         title: 'Fallbacks beat one good fetch',
         decision:
-          'The fetch chain moves to the next method when a page fails. A browser is the last step and not the default, because it is slow and heavy.',
+          'The ladder moves to the next method when a page fails, and a browser is the last step rather than the default, because it is slow and heavy.',
       },
       {
         title: 'Score the extraction',
         decision:
-          'The pipeline returns a confidence score with the text, so a caller can tell a clean page from a partial one.',
+          'The pipeline returns a confidence score with the text, so a caller can tell a clean page from a partial one and decide whether to retry.',
+      },
+      {
+        title: 'Reuse the browser',
+        decision:
+          'One browser instance serves every URL in a run instead of starting per page: 3 to 8 seconds of overhead drops to about 0.5 seconds per page.',
+      },
+      {
+        title: 'Rank before you extract',
+        decision:
+          'Extraction is the expensive step, so candidates are ranked first and only the top 15 are fetched. Search time fell from 30 to 60 seconds to about 10.',
       },
     ],
   },
@@ -245,183 +270,299 @@ export const projects: Project[] = [
     subtitle: 'Business intelligence platform',
     role: 'Creator · Full-stack platform',
     summary:
-      'Upload datasets and build dashboards and reports. FastAPI and React, JWT auth, 14+ chart types, Docker deployment.',
+      'Upload datasets, build dashboards and train models in one app. React 19 and FastAPI, 14 chart types, H2O AutoML, and no external database needed.',
     description:
-      'A business intelligence platform for uploading datasets and building dashboards and reports. Supports CSV, Excel and JSON upload up to 500 MB with schema detection and profiling, 14+ chart types and a report builder. FastAPI backend with JWT authentication and argon2 hashing, React and TypeScript frontend, two-container Docker deployment, and backend modules for H2O AutoML and local LLM insights.',
+      'A business intelligence platform built from scratch, in the shape of Power BI and Tableau. Upload a CSV, Excel or JSON file up to 500 MB and get schema detection, per-column statistics, a correlation matrix and duplicate checks on the spot. From there: a query engine with 15 filter operators and time intelligence, a multi-page report canvas with 14 chart types, dashboards with KPI widgets and cross-filtering, H2O AutoML runs, a model registry with promotions, SHAP explainability, PSI drift scores, and four analysis types plus Ask-AI answered by a local SmolLM-135M. Core data lives in JSON files, so there is no database to install; Postgres, Redis and Celery are wired for scale.',
     image: '/project-bi-platform.jpg',
-    stack: ['Python', 'FastAPI', 'React', 'TypeScript', 'H2O AutoML', 'Docker'],
+    stack: ['Python', 'FastAPI', 'React 19', 'TypeScript', 'H2O AutoML', 'Docker'],
     icon: Database,
     badge: 'Flagship',
     links: {
       source: 'https://github.com/gajjalaashok75-UI/GAKR-InsightForge',
     },
-    heroMetric: '500 MB',
-    heroMetricLabel: 'Upload ceiling',
+    heroMetric: '14',
+    heroMetricLabel: 'Chart types',
     problem:
-      'Turning a raw spreadsheet into a usable dashboard usually means moving data between tools, and the first step is always the same work: find the columns, check the types, drop the junk.',
+      'Turning a raw spreadsheet into a usable dashboard usually means moving data between tools, and the first step is always the same work: find the columns, check the types, drop the junk. Model training then starts in a third tool with a copy of the data, and an outside AI service sees it too.',
     solution:
-      'Upload a file, get a profiled schema, then build charts and reports in the same app. Analysis modules run next to the data instead of in a separate tool.',
+      'Upload a file, get a profiled schema, then build charts, reports and models in the same app. The analysis runs next to the data: H2O AutoML on the backend, a 135M model on the CPU for written insights, and no data sent to a third-party API.',
     metrics: [
-      { label: 'Upload', value: '500 MB', note: 'CSV, Excel, JSON' },
-      { label: 'Charts', value: '14+', note: 'Plus a report builder' },
-      { label: 'Auth', value: 'JWT', note: 'argon2 password hashing' },
-      { label: 'Deploy', value: '2', note: 'Docker containers' },
+      { label: 'Charts', value: '14', note: 'Plus a multi-page report canvas' },
+      { label: 'Upload', value: '500 MB', note: 'CSV, Excel, JSON, profiled' },
+      { label: 'Query rows', value: '1M', note: 'Filters, group by, time intelligence' },
+      { label: 'Algorithms', value: '12+', note: 'AutoML plus scikit-learn' },
     ],
     pipeline: [
       {
-        id: 'upload',
-        stage: 'Ingest',
+        id: 'ingest',
+        stage: 'Ingest and profile',
         tech: 'FastAPI · pandas',
         detail:
-          'Accepts CSV, Excel and JSON up to 500 MB, detects the schema and profiles each column before the data is used.',
+          'Pandas detects delimiter, encoding and column types, then the profiler reports null percentages, unique counts, min and max, skew, kurtosis, duplicates, constant columns and a correlation matrix. Files are stored per user, and metadata lives in a JSON index.',
         metric: '500 MB',
       },
       {
-        id: 'auth',
-        stage: 'Access',
-        tech: 'JWT · argon2',
+        id: 'query',
+        stage: 'Query engine',
+        tech: 'pandas · Pydantic v2',
         detail:
-          'Signs in users with JWT tokens and stores passwords as argon2 hashes, so datasets stay behind a login.',
-        metric: 'JWT',
+          'Fifteen filter operators, GROUP BY aggregations, multi-column sort and paging up to 1,000,000 rows, plus YoY, MoM, QoQ, YTD and MTD time intelligence and calculated fields. One filter state can drive several visuals at once.',
+        metric: '15 operators',
       },
       {
-        id: 'viz',
-        stage: 'Dashboards',
-        tech: 'React · TypeScript',
+        id: 'reports',
+        stage: 'Reports and dashboards',
+        tech: 'React 19 · Recharts',
         detail:
-          'Builds dashboards from 14+ chart types and groups them into reports inside the same workspace.',
-        metric: '14+ charts',
+          'A visual editor places and resizes charts on named report pages, and dashboards group them into KPI tiles, charts and tables with a fullscreen viewer. Fourteen chart types share one renderer with currency and percent formatting.',
+        metric: '14 chart types',
       },
       {
         id: 'ml',
-        stage: 'Analysis modules',
-        tech: 'H2O AutoML · local LLM',
+        stage: 'AutoML and registry',
+        tech: 'H2O · scikit-learn',
         detail:
-          'Backend modules add AutoML runs and local LLM summaries on top of the uploaded data, without sending it to a third party.',
-        metric: 'Local',
+          'H2O AutoML compares GLM, DRF, GBM, XGBoost, XRT and stacked ensembles; a scikit-learn path covers 12+ algorithms. Models are versioned per dataset and target, scored on R2, RMSE, MAE or accuracy, F1 and AUC, then promoted to production.',
+        metric: '12+ algorithms',
+      },
+      {
+        id: 'insight',
+        stage: 'Explain and monitor',
+        tech: 'SHAP · PSI · SmolLM-135M',
+        detail:
+          'SHAP shows which features moved a prediction, PSI drift scores mark a model as healthy, warning or critical, and four analysis types (descriptive, diagnostic, predictive, prescriptive) each return a written insight from a local 135M model on the CPU.',
+        metric: 'SHAP · PSI',
       },
     ],
     engineeringDecisions: [
       {
-        title: 'Two containers, clear edges',
+        title: 'No database to install',
         decision:
-          'A frontend container and a backend container talk over one API. Each side deploys and restarts on its own.',
+          'Core data sits in JSON files with an uploads folder, so the whole platform starts with docker compose and no database server. Postgres, Redis and Celery are pre-wired for the day one is needed.',
+      },
+      {
+        title: 'Local LLM for insights',
+        decision:
+          'SmolLM-135M runs on the CPU there is already, with a prompt template per analysis type. Written insights work offline, cost nothing per call, and no dataset leaves the machine.',
       },
       {
         title: 'Profile before charting',
         decision:
-          'Schema detection runs at upload time, so the chart builder starts from known column types instead of guessing later.',
+          'Schema detection and profiling run at upload time, so the chart builder starts from known column types and the user sees data quality problems before drawing anything.',
+      },
+      {
+        title: 'Two containers, clear edges',
+        decision:
+          'Nginx serves the React build and proxies /api to FastAPI. Each side restarts and deploys on its own, and the API stays reachable for scripts.',
       },
     ],
   },
   {
     id: 'video-dubbing',
     index: '04',
-    title: 'Video Dubbing',
-    subtitle: 'AI dubbing that keeps the original timing',
+    title: 'VideoTrans',
+    subtitle: 'Offline dubbing for Indian languages',
     role: 'Creator · AI media',
     summary:
-      'Transcribes, translates and re-voices a video into a target language, and lines the new audio up with the original timing.',
+      'Dub a talking-head video into an Indian language in a voice cloned from the same speaker, with the mouth re-synced. Fully offline, 0 ms A/V drift.',
     description:
-      'An AI video dubbing app that transcribes, translates and re-voices video into target languages while keeping the original timing.',
+      'An offline dubbing studio for Indian languages. Four models run in order: faster-whisper transcribes with word timings, NLLB-200 translates, IndicF5 speaks in a voice cloned from that speaker, and Wav2Lip re-syncs the mouth. Optional Demucs keeps the original music and effects under the new dialogue, and optional pyannote gives each actor their own voice. A React studio talks to a FastAPI engine inside a Tauri desktop shell, so nothing is uploaded: no API key, no per-minute cost, no account. Every render scores its own speaker similarity and A/V drift.',
     image: '/project-video-dubbing.jpg',
-    stack: ['Python', 'Speech', 'Translation', 'FFmpeg'],
+    stack: ['Python', 'FastAPI', 'React 19', 'Tauri', 'faster-whisper', 'NLLB-200', 'IndicF5', 'Wav2Lip'],
     icon: Video,
+    badge: '100% offline',
+    flag: '🇮🇳 Indian languages',
     links: {
       source: 'https://github.com/gajjalaashok75-UI/video-dubbing',
     },
-    heroMetric: '3',
-    heroMetricLabel: 'Dubbing stages',
+    heroMetric: '0 ms',
+    heroMetricLabel: 'A/V drift',
     problem:
-      'A dubbed video feels wrong when the new voice runs ahead of or behind the picture. Translation alone does not fix timing.',
+      'A dubbed video feels wrong when the new voice runs ahead of or behind the picture, and worse when the voice belongs to nobody in the frame. Translation alone fixes neither problem, and hosted dubbing services charge per minute and want the file uploaded.',
     solution:
-      'A three-stage pipeline on the original audio timeline: transcribe, translate, then re-voice, with FFmpeg muxing the result back onto the video.',
+      'A pipeline that carries time codes from transcription through translation and speech, clones each speaker from 6 to 12 seconds of their own audio, assembles overlapping lines without cutting a solo line, and re-syncs only the mouth. It runs on the local machine and degrades one stage at a time instead of failing.',
     metrics: [
-      { label: 'Stages', value: '3', note: 'Transcribe, translate, re-voice' },
-      { label: 'Muxing', value: 'FFmpeg', note: 'Audio back onto the video' },
-      { label: 'Output', value: 'Timed', note: 'Keeps the original timing' },
+      { label: 'A/V drift', value: '0 ms', note: 'Every render, both modes' },
+      { label: 'Similarity', value: '0.91', note: 'Same-language re-voice' },
+      { label: 'Dub CER', value: '0.09', note: 'Cross-lingual, 14 clips' },
+      { label: 'Runs', value: 'Offline', note: 'No key, no upload, no account' },
     ],
     pipeline: [
       {
+        id: 'separate',
+        stage: 'Separate soundtrack',
+        tech: 'Demucs htdemucs',
+        detail:
+          'Optional. Splits the soundtrack so the film music, effects and ambience survive under the new dialogue, while the vocal track goes to transcription.',
+        metric: 'Optional',
+      },
+      {
         id: 'transcribe',
         stage: 'Transcribe',
-        tech: 'Speech to text',
-        detail: 'Turns the original audio into timed text segments that the next stage can work on.',
+        tech: 'faster-whisper large-v3',
+        detail:
+          'Words with timestamps, gated by voice activity detection so silence is never heard as speech. It stays on the CPU because the CTranslate2 runtime has no Metal backend.',
+        metric: 'CPU',
+      },
+      {
+        id: 'diarize',
+        stage: 'Diarize',
+        tech: 'pyannote 3.1',
+        detail:
+          'Optional. Finds who spoke when, then picks the cleanest 6 to 12 seconds of each speaker as that voice reference. A speaker with no clean audio is marked unresolved instead of taking another actor voice.',
+        metric: 'Per speaker',
       },
       {
         id: 'translate',
         stage: 'Translate',
-        tech: 'Translation',
-        detail: 'Translates each segment into the target language and keeps the time code from its source segment.',
+        tech: 'NLLB-200 distilled 600M',
+        detail:
+          'One segment at a time, with code-switching repaired after the pass. Each translated segment keeps the time code of the segment it came from.',
+        metric: '200 languages',
       },
       {
-        id: 'voice',
-        stage: 'Re-voice and mux',
-        tech: 'Speech synthesis · FFmpeg',
-        detail: 'Speaks the translated segments and puts the new audio track back on the video at the original times.',
+        id: 'speak',
+        stage: 'Clone and speak',
+        tech: 'IndicF5 · vocos',
+        detail:
+          'Speaks each phrase in the cloned voice. Synthesis is seeded, so a re-run is reproducible, and a per-phrase cache means one edited line costs one phrase instead of the whole render.',
+        metric: 'Seeded',
+      },
+      {
+        id: 'assemble',
+        stage: 'Assemble and mix',
+        tech: 'Overlap-safe assembly',
+        detail:
+          'One voice per speaker, with overlapping lines keeping their own start times. Level is managed only where two voices coincide, so a solo line is never pulled down by a distant overlap.',
+        metric: 'No clipping',
+      },
+      {
+        id: 'lipsync',
+        stage: 'Lip sync',
+        tech: 'Wav2Lip · s3fd',
+        detail:
+          'Detects the face and replaces only the mouth region, then composites it back with a feathered mask and muxes the new audio at the video exact length.',
+        metric: 'Mouth only',
       },
     ],
     engineeringDecisions: [
       {
         title: 'Timing is part of the data',
         decision:
-          'Time codes travel with each segment from transcription to translation, so the final voice track lines up with the picture.',
+          'Time codes travel with each segment from transcription to translation to speech, so the voice track lines up with the picture instead of being fitted afterwards.',
+      },
+      {
+        title: 'Score every render',
+        decision:
+          'A WavLM x-vector similarity score and the A/V drift are reported per job, so a bad run is visible before it is played and not after.',
+      },
+      {
+        title: 'Degrade, do not fail',
+        decision:
+          'Demucs and pyannote are optional extras. If one cannot run, the job finishes in its reduced form and the summary names the stage it skipped and the reason.',
+      },
+      {
+        title: 'One heavy stage at a time',
+        decision:
+          'Everything except Whisper shares the GPU in sequence. Loading two large models at once runs out of memory on a consumer card and gains no speed.',
       },
     ],
   },
   {
     id: 'ai-chatbot',
     index: '05',
-    title: 'GAKR AI Chatbot',
-    subtitle: 'Streaming chat app that runs without a GPU',
-    role: 'Creator · Full-stack',
+    title: 'GAKR AI Agent System',
+    subtitle: 'Streaming agent with tools and a workspace',
+    role: 'Creator · Full-stack agent platform',
     summary:
-      'FastAPI backend and a responsive frontend. Streams answers, renders Markdown with highlighted code, and runs CPU-only with llama.cpp.',
+      'A streaming chat agent that calls tools while it answers. Stop a reply and continue it later, browse and edit a workspace, and run on remote inference.',
     description:
-      'A full-stack AI chatbot with a FastAPI backend and a responsive frontend. Streams responses in real time, renders Markdown with syntax-highlighted code, and runs CPU-only inference with llama.cpp and GGUF models.',
+      'A full-stack agent platform: a React front end, a FastAPI backend and a ReAct loop that calls tools while it answers. Replies stream over SSE, and a stopped answer is not lost: the stream state is saved in SQLite and continue resumes the same turn. The agent reads and writes files through a workspace explorer, searches the web, sends email, runs commands inside an allowed folder, describes uploaded images with a vision worker, and keeps conversation history plus vector memory. Inference runs on Cloudflare Workers or on a Hugging Face Space.',
     image: '/project-ai.jpg',
-    stack: ['FastAPI', 'Python', 'LLM', 'Streaming', 'GGUF', 'llama.cpp'],
+    stack: ['FastAPI', 'React', 'SQLite', 'SSE', 'MCP', 'Cloudflare Workers'],
     icon: Bot,
+    badge: 'Single-user runtime',
     links: {
       demo: 'https://gakrbot.netlify.app/',
       source: 'https://github.com/gajjalaashok75-UI',
     },
-    heroMetric: 'CPU',
-    heroMetricLabel: 'Only inference',
+    heroMetric: 'SSE',
+    heroMetricLabel: 'Streamed turns',
     problem:
-      'Most local chat setups assume a GPU. On a normal laptop the model loads slowly and the user watches a blank screen until the whole answer is ready.',
+      'A chat window that only prints text is not an agent. Most small setups lose the answer when the user stops it, cannot touch a file, and forget the last session, so the model starts every turn from nothing.',
     solution:
-      'A CPU-only llama.cpp backend that streams tokens as they arrive, plus a frontend that renders Markdown and code while the text grows.',
+      'A ReAct loop with a real tool runtime behind it, and a stream state written to the database as tokens arrive. Stopping marks the turn inactive but keeps it resumable, so continue picks up where the user left off.',
     metrics: [
-      { label: 'Inference', value: 'CPU', note: 'llama.cpp with GGUF models' },
-      { label: 'Response', value: 'Streamed', note: 'Tokens arrive in real time' },
-      { label: 'Rendering', value: 'Markdown', note: 'Syntax-highlighted code blocks' },
+      { label: 'Transport', value: 'SSE', note: 'Token, thinking and tool events' },
+      { label: 'Storage', value: 'SQLite', note: 'Chats, messages, stream state' },
+      { label: 'Files', value: '5', note: 'Per message, 10 MB each' },
+      { label: 'Inference', value: '2', note: 'Cloudflare Workers, HF Space' },
     ],
     pipeline: [
       {
-        id: 'load',
-        stage: 'Model load',
-        tech: 'llama.cpp · GGUF',
-        detail: 'Loads a quantized GGUF model in CPU memory, so no GPU is needed to run the app.',
+        id: 'request',
+        stage: 'Request and stream',
+        tech: 'FastAPI · SSE',
+        detail:
+          'The message and any files post to the streaming route, the turn is saved, and events flow back as token, thinking, tool and done. The UI paints partial text while the model is still writing.',
+        metric: 'Live tokens',
       },
       {
-        id: 'stream',
-        stage: 'Streaming',
-        tech: 'FastAPI',
-        detail: 'Sends the answer token by token over a streaming response instead of waiting for the full text.',
+        id: 'loop',
+        stage: 'Agent loop',
+        tech: 'ReAct orchestration',
+        detail:
+          'Each step decides whether to answer or to call a tool, and the result is folded back into the conversation before the next step. Tool calls are visible in the transcript, not hidden.',
+        metric: 'Multi-step',
       },
       {
-        id: 'render',
-        stage: 'Render',
-        tech: 'React',
-        detail: 'Renders Markdown and code blocks as the text arrives, so the user reads while the model writes.',
+        id: 'tools',
+        stage: 'Tool runtime',
+        tech: 'MCP bridge',
+        detail:
+          'Email and current time are always registered. A bridge server adds fetch and web search, filesystem work and run_command inside the allowed workspace, and extra MCP servers can load from a local config without changing the app.',
+        metric: 'Bridge + MCP',
+      },
+      {
+        id: 'files',
+        stage: 'Files and images',
+        tech: 'Parsers · vision worker',
+        detail:
+          'Text, code, data, PDF, Word and Excel uploads are parsed to text up to 80,000 characters, and images are described by a Cloudflare vision worker before they join the prompt.',
+        metric: '10 MB per file',
+      },
+      {
+        id: 'memory',
+        stage: 'Memory and resume',
+        tech: 'SQLite · vector memory',
+        detail:
+          'Conversations and messages persist on disk, a long-term summary and a vector store carry context between sessions, and the saved stream state makes a stopped turn resumable.',
+        metric: 'Resumable',
+      },
+      {
+        id: 'inference',
+        stage: 'Remote inference',
+        tech: 'Cloudflare · HF Space',
+        detail:
+          'Two workers answer for text and image, and a Hugging Face Space runtime serves queue-based streaming with a worker pool for larger models. A health check shows which one is live.',
+        metric: 'Health checked',
       },
     ],
     engineeringDecisions: [
       {
-        title: 'Stream from the first token',
+        title: 'Stop must not lose work',
         decision:
-          'The answer is sent as a stream, because a slow first token feels broken while a slow last token feels normal.',
+          'Stream state is written to SQLite while tokens arrive. Stop deactivates generation but keeps the state, so continue resumes the same turn instead of starting over.',
+      },
+      {
+        title: 'One bridge for tools',
+        decision:
+          'Fetch, filesystem and shell tools live behind a single bridge server, and MCP is an extension point rather than a requirement. The app boots with no MCP config present.',
+      },
+      {
+        title: 'Bound the workspace',
+        decision:
+          'File and command tools can only reach the workspace folder, and uploads are capped per request. An agent with shell access needs a fence, not a promise.',
       },
     ],
   },

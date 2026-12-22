@@ -197,7 +197,7 @@ export default function Hero() {
             variants={itemVariants}
             className="max-w-2xl mx-auto text-base sm:text-lg text-muted-foreground leading-relaxed mb-10"
           >
-            I build AI agents, developer tools and full-stack applications, and ship them as real packages people can install and use. GakrCLI is an AI coding agent on npm with 20+ LLM providers, 200+ models, MCP tool calling and sub-agents. scout-it is a Python search and content-extraction toolkit on PyPI with 10+ API integrations, semantic search and about 790 tests. I also build full-stack analytics platforms and train and evaluate ML models - with a focus on clear interfaces and reliable behavior when things fail.
+            I build AI agents, developer tools and full-stack applications, and ship them as real packages people can install and use. GakrCLI is an AI coding agent on npm with 20+ LLM providers, 200+ models, MCP tool calling and sub-agents. scout-it is a Python search and content-extraction toolkit on PyPI with 10+ API integrations, semantic search and about 790 tests. VideoTrans dubs a talking-head video into an Indian language fully offline, with a cloned voice and a re-synced mouth at 0 ms A/V drift. I also train and evaluate ML models - with a focus on clear interfaces and reliable behavior when things fail.
           </motion.p>
 
           {/* CTA Buttons */}

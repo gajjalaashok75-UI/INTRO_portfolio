@@ -44,7 +44,7 @@ const stats = [
   { icon: Package, value: 2, suffix: '', label: 'Published Packages' },
   { icon: Code2, value: 8, suffix: '', label: 'Projects Built' },
   { icon: Award, value: 20, suffix: '', label: 'Certificates' },
-  { icon: BookOpen, value: 7.76, suffix: '', label: 'CGPA' },
+  { icon: BookOpen, value: 7.87, suffix: '', label: 'CGPA' },
 ];
 
 const expertiseAreas = [
@@ -134,7 +134,7 @@ export default function About() {
               <p className="text-white/90 text-lg">
                 I'm an <span className="text-white font-medium">AI engineer</span> building agentic systems and full-stack
                 products, currently in my final year of B.Tech in Computer Science and Engineering (Data Science) at
-                G. Pulla Reddy Engineering College, Kurnool, with a CGPA of 7.76.
+                G. Pulla Reddy Engineering College, Kurnool, with a CGPA of 7.87.
               </p>
 
               <p>

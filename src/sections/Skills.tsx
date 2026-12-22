@@ -8,7 +8,8 @@ import {
   Layers,
   GitBranch,
   Box,
-  Wrench
+  Wrench,
+  Mic
 } from 'lucide-react';
 
 
@@ -78,6 +79,23 @@ const skillCategories = [
       'Power BI',
     ],
     color: 'from-indigo-500/20 to-blue-500/20',
+  },
+  {
+    title: 'Speech, Voice & Video AI',
+    icon: Mic,
+    skills: [
+      'Speech Recognition (faster-whisper large-v3)',
+      'Voice Activity Detection & Word Timestamps',
+      'Speaker Diarization (pyannote 3.1)',
+      'Machine Translation (NLLB-200)',
+      'Voice Cloning & TTS (IndicF5, XTTS)',
+      'Source Separation (Demucs)',
+      'Lip Sync (Wav2Lip)',
+      'Audio/Video Processing (FFmpeg)',
+      'Tauri Desktop Apps (Rust)',
+      'CUDA / MPS Acceleration',
+    ],
+    color: 'from-rose-500/20 to-pink-500/20',
   },
   {
     title: 'Engineering & Tools',

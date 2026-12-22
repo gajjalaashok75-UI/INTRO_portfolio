@@ -24,6 +24,7 @@ const socialLinks = [
   { name: 'Telegram', icon: MessageCircle, url: 'https://t.me/Heisenberg7582', color: 'hover:text-[#0088cc]' },
   { name: 'Instagram', icon: Instagram, url: 'https://www.instagram.com/gajjala_ashok_7555', color: 'hover:text-[#E4405F]' },
   { name: 'YouTube', icon: Youtube, url: 'https://youtube.com/@ashokgajjala-j3q', color: 'hover:text-[#FF0000]' },
+  { name: 'Kaggle', icon: ExternalLink, url: 'https://www.kaggle.com/ashokgajjala7555', color: 'hover:text-[#20BEFF]' },
 ];
 
 const contactInfo = [
@@ -122,6 +123,19 @@ export default function Contact() {
                 </motion.div>
               ))}
             </div>
+
+            {/* Quick Message */}
+            <motion.div
+              variants={itemVariants}
+              className="p-6 rounded-2xl bg-gradient-to-br from-primary/10 to-secondary/10 border border-primary/20"
+            >
+              <p className="text-white text-left">
+                <span className="text-primary font-semibold">Open for opportunities!</span>{' '}
+                <span className="text-muted-foreground">
+                  Available for AI engineer, agentic AI and full-stack developer roles, internships and collaborative projects.
+                </span>
+              </p>
+            </motion.div>
           </motion.div>
 
           {/* Social Links */}
@@ -158,19 +172,6 @@ export default function Contact() {
                 </motion.a>
               ))}
             </div>
-
-            {/* Quick Message */}
-            <motion.div
-              variants={itemVariants}
-              className="mt-8 p-6 rounded-2xl bg-gradient-to-br from-primary/10 to-secondary/10 border border-primary/20"
-            >
-              <p className="text-white text-center">
-                <span className="text-primary font-semibold">Open for opportunities!</span>{' '}
-                <span className="text-muted-foreground">
-                  Available for AI engineer, agentic AI and full-stack developer roles, internships and collaborative projects.
-                </span>
-              </p>
-            </motion.div>
           </motion.div>
         </div>
       </div>
